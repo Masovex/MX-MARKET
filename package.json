@@ -1,0 +1,15 @@
+{
+  "name": "mx-market",
+  "version": "1.2.0",
+  "description": "Plateforme de courses en ligne pour la marché local (Burkina Faso) : MX-Market by MASOVEX",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": { "node": ">=22.5" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --no-warnings --test test/api.test.js",
+    "seed:demo": "node --no-warnings scripts/seed-demo.js",
+    "admin": "node --no-warnings scripts/create-admin.js",
+    "backup": "node --no-warnings scripts/backup.js"
+  }
+}

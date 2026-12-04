@@ -1,0 +1,2 @@
+{ "name": "MX-Market by MASOVEX", "short_name": "MX-Market", "start_url": "/", "display": "standalone", "background_color": "#F4F6FB", "theme_color": "#0B1B3A", "lang": "fr",
+  "icons": [{ "src": "/logo-mark-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" }, { "src": "/logo-mark-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }] }

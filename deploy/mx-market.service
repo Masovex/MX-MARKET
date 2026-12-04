@@ -1,0 +1,20 @@
+# Installation sans Docker (Ubuntu/Debian) : copier vers /etc/systemd/system/mx-market.service
+# puis : sudo systemctl daemon-reload && sudo systemctl enable --now mx-market
+[Unit]
+Description=MX-Market by MASOVEX
+After=network.target
+
+[Service]
+User=mxmarket
+WorkingDirectory=/opt/mx-market
+EnvironmentFile=/opt/mx-market/.env
+ExecStart=/usr/bin/node --no-warnings server.js
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=full
+ReadWritePaths=/opt/mx-market/data /opt/mx-market/backups
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

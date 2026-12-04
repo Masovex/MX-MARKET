@@ -1,0 +1,26 @@
+# Lancement : docker compose up -d --build     (voir DEPLOY.md)
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      TRUST_PROXY: "1"
+      DB_PATH: /data/marche.db
+      BACKUP_DIR: /backups
+    volumes:
+      - data:/data
+      - backups:/backups
+    expose: ["3000"]
+  caddy:                      # HTTPS automatique (certificat Let's Encrypt) + compression
+    image: caddy:2
+    restart: unless-stopped
+    depends_on: [app]
+    ports: ["80:80", "443:443"]
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+volumes: { data: {}, backups: {}, caddy_data: {}, caddy_config: {} }

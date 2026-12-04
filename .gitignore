@@ -1,0 +1,15 @@
+node_modules
+data
+backups
+.env
+*.zip
+.DS_Store
+.idea
+.vscode
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.example
+.dockerignore
+backups

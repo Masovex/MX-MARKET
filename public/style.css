@@ -89,7 +89,9 @@ form.card { padding: 20px; max-width: 720px; } form.card h2:first-child { margin
 .card { box-shadow: 0 1px 2px rgba(16,24,40,.04); }
 /* connexion */
 .auth { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: var(--bg); }
-.auth-side { background: radial-gradient(1200px 500px at 0% 0%, #1E3F7C 0%, transparent 60%), linear-gradient(160deg, var(--navy), #08122A); color: #fff; padding: 22px max(20px, env(safe-area-inset-left, 0px)) 64px; }
+.auth-side { position: relative; isolation: isolate; overflow: hidden; background: radial-gradient(1200px 500px at 0% 0%, #1E3F7C 0%, transparent 60%), linear-gradient(160deg, var(--navy), #08122A); color: #fff; padding: 22px max(20px, env(safe-area-inset-left, 0px)) 64px; }
+.auth-side::before { content: ""; position: absolute; inset: 0; z-index: 0; background: url("/masovex-logo.jpg") center / min(78%, 460px) auto no-repeat; opacity: .08; pointer-events: none; }
+.auth-side > * { position: relative; z-index: 1; }
 .auth-side .brand img { width: 52px; height: 52px; border-radius: 12px; }
 .auth-pitch { display: none; }
 .auth-main { flex: 1; padding: 0 max(16px, env(safe-area-inset-left, 0px)) 32px; margin-top: -40px; display: flex; justify-content: center; align-items: flex-start; }
@@ -235,7 +237,7 @@ main .kpis > .card + .card, main .two > .card + .card, main .two > div + div, ma
 @media (min-width: 900px) { .two { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
 
 /* logo MASOVEX */
-.auth-logo { border-radius: 12px; display: block; width: min(300px, 80%); height: auto; margin: 0 auto 18px; }
+.auth-logo { border-radius: 12px; display: block; width: min(190px, 58%); height: auto; margin: 0 auto 18px; }
 .foot-logo { height: 56px; width: auto; opacity: .9; margin-bottom: 6px; }
 
 /* mise en avant, annonces, messages d'essai */

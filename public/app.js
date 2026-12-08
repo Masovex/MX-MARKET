@@ -172,7 +172,7 @@
   /* ---------- authentification ---------- */
   function authView(mode) {
     var reg = mode === 'register';
-    var name = h('input', { type: 'text', autocomplete: 'name', maxlength: 60, placeholder: 'Ex. : Awa Ouédraogo' });
+    var name = h('input', { type: 'text', autocomplete: 'name', maxlength: 60, placeholder: 'Ex. : SOME Masotouo Firmin' });
     var phone = h('input', { type: 'tel', inputmode: 'numeric', autocomplete: 'tel-national', placeholder: '70 00 00 00', maxlength: 20 });
     var pw = h('input', { type: 'password', autocomplete: reg ? 'new-password' : 'current-password', maxlength: 72, placeholder: reg ? '6 caractères ou plus' : 'Votre code secret' });
     var eye = h('button', { type: 'button', class: 'eye', 'aria-label': 'Afficher ou masquer le code secret', text: 'Afficher', onclick: function () { var show = pw.type === 'password'; pw.type = show ? 'text' : 'password'; eye.textContent = show ? 'Masquer' : 'Afficher'; } });
@@ -184,10 +184,10 @@
         .then(function () { return boot(); }).then(function () { go(S.me.role === 'merchant' ? '#/gerant/tableau' : S.me.role === 'courier' ? '#/livreur' : S.me.role === 'admin' ? '#/admin' : '#/'); route(); })
         .catch(function (e) { err.className = 'err'; showErr(err, e); });
     } }, reg ? fieldG('Votre nom', 'f-name', name) : null, fieldG('Numéro de téléphone', 'f-phone', phone, '+226'), fieldG(reg ? 'Code secret' : 'Code secret', 'f-pw', pw, null, eye), reg ? consentNote() : null, err, btn);
-    var side = h('aside', { class: 'auth-side' }, h('a', { class: 'brand', href: '#/' }, h('img', { src: '/logo-mark.png', alt: 'MASOVEX' }), h('span', {}, 'MX-Market', h('small', { text: 'by MASOVEX' }))),
+    var side = h('aside', { class: 'auth-side' },
       h('div', { class: 'auth-pitch' }, h('h2', { text: 'Le marché de votre ville, livré chez vous.' }), h('ul', {}, h('li', { text: 'Commandez chez les commerçants de votre zone' }), h('li', { text: 'Payez à la livraison ou par Mobile Money' }), h('li', { text: 'Suivez votre commande jusqu\'à la porte' }))));
     var main = h('section', { class: 'auth-main' }, h('div', { class: 'auth-card' },
-      h('img', { class: 'auth-logo', src: '/logo.jpg', alt: 'MASOVEX : Technology, Cybersecurity, Digital Solutions' }),
+      h('img', { class: 'auth-logo', src: '/logo-mark-512.png', alt: 'MX-Market' }),
       h('h1', { text: reg ? 'Créer un compte' : 'Bon retour' }), h('p', { class: 'lead', text: reg ? 'Un compte client est gratuit. Les boutiques et les livreurs reçoivent leur accès de l\'administration.' : 'Clients, boutiques, livreurs et administration : connectez-vous ici.' }),
       form, reg ? null : h('p', { class: 'auth-alt' }, h('a', { href: '#/oubli', text: 'Code secret oublié ?' })), h('p', { class: 'auth-alt' }, reg ? 'Déjà inscrit ? ' : 'Pas encore de compte ? ', h('a', { href: reg ? '#/connexion' : '#/inscription', text: reg ? 'Se connecter' : 'Créer un compte' })),
       h('p', { class: 'auth-alt' }, reg ? null : h('span', {}, 'Vous êtes commerçant ? ', h('a', { href: '#/commercant', text: 'Ouvrir ma boutique' }))), h('p', { class: 'auth-alt' }, h('a', { href: '#/', text: '← Voir les boutiques' }))));
@@ -387,7 +387,7 @@
     get('/api/merchants/' + c.merchantId + '/products').then(function (r) {
       var m = r.merchant;
       var addr = h('input', { type: 'text', maxlength: 200, placeholder: 'Quartier, rue, secteur…', autocomplete: 'street-address' }), land = h('input', { type: 'text', maxlength: 200, placeholder: 'Ex. : près de la mosquée, derrière le marché' });
-      var gname = h('input', { type: 'text', maxlength: 60, autocomplete: 'name', placeholder: 'Ex. : Moussa Traoré' });
+      var gname = h('input', { type: 'text', maxlength: 60, autocomplete: 'name', placeholder: 'Ex. : SOME Masotouo Firmin' });
       var phone = h('input', { type: 'tel', inputmode: 'numeric', value: S.me && !S.me.is_guest ? String(S.me.phone).slice(3) : '', placeholder: '70 00 00 00', maxlength: 20 }), note = h('textarea', { maxlength: 300, placeholder: 'Précisions pour la boutique (facultatif)' });
       var geoMsg = h('span', { class: 'small muted' }), err = h('div'), ref = h('input', { type: 'text', maxlength: 40, placeholder: 'Référence reçue par SMS' });
       var mPick = h('input', { type: 'radio', name: 'mode', value: 'pickup', checked: true }), mDel = h('input', { type: 'radio', name: 'mode', value: 'delivery' });
@@ -671,8 +671,8 @@
     }).catch(function (e) { box.appendChild(errBox(e.message)); });
   }
   function merchantSignup(ref) {
-    var f = { name: h('input', { type: 'text', maxlength: 60, autocomplete: 'name', placeholder: 'Ex. : Awa Ouédraogo' }), phone: h('input', { type: 'tel', inputmode: 'numeric', maxlength: 20, placeholder: '70 00 00 00' }), pw: h('input', { type: 'password', maxlength: 72, autocomplete: 'new-password', placeholder: '6 caractères ou plus' }),
-      shop: h('input', { type: 'text', maxlength: 80, placeholder: 'Ex. : Boutique Awa' }), addr: h('input', { type: 'text', maxlength: 200, placeholder: 'Quartier, repère' }), zone: h('select', {}, h('option', { value: '', text: 'Choisir…' }), S.zones.map(function (z) { return h('option', { value: z.id, text: z.name }); })),
+    var f = { name: h('input', { type: 'text', maxlength: 60, autocomplete: 'name', placeholder: 'Ex. : SOME Masotouo Firmin' }), phone: h('input', { type: 'tel', inputmode: 'numeric', maxlength: 20, placeholder: '70 00 00 00' }), pw: h('input', { type: 'password', maxlength: 72, autocomplete: 'new-password', placeholder: '6 caractères ou plus' }),
+      shop: h('input', { type: 'text', maxlength: 80, placeholder: 'Ex. : MASOVEX' }), addr: h('input', { type: 'text', maxlength: 200, placeholder: 'Quartier, repère' }), zone: h('select', {}, h('option', { value: '', text: 'Choisir…' }), S.zones.map(function (z) { return h('option', { value: z.id, text: z.name }); })),
       cat: catSelect('shop', null, null), lab: h('select', {}, (S.config.pay_labels || ['Orange Money', 'Moov Money']).map(function (x) { return h('option', { value: x, text: x }); })), pay: h('input', { type: 'tel', inputmode: 'numeric', maxlength: 20, placeholder: '70 00 00 00' }), ok: h('input', { type: 'checkbox' }) };
     var err = h('div', { 'aria-live': 'polite' }), btn = h('button', { class: 'btn red block lg', type: 'submit', text: 'Ouvrir ma boutique (1 mois gratuit)' });
     function fg(label, id, input, pre) { input.id = id; return h('div', { class: 'field' }, h('label', { for: id, text: label }), pre ? h('div', { class: 'ig' }, h('span', { class: 'pre', text: pre }), input) : input); }
